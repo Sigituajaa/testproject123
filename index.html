@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BagasMobilIndo - Katalog & Program Reseller</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .hide-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .hide-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+
+  <!-- Navbar -->
+  <nav id="mainNavbar" class="bg-slate-900 text-white sticky top-0 z-40 shadow-lg border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand -->
+        <a href="#" onclick="setView('home'); return false;" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-xl bg-amber-500 text-slate-900 flex items-center justify-center font-black text-xl shadow-md group-hover:bg-amber-400 transition">
+            <i class="fa-solid fa-car-side"></i>
+          </div>
+          <div class="leading-tight">
+            <div class="font-extrabold text-lg tracking-tight">
+              Bagas<span class="text-amber-400">MobilIndo</span>
+            </div>
+            <div id="brandSubtitle" class="text-[10px] tracking-widest uppercase text-slate-400 font-semibold">
+              Program Reseller Resmi
+            </div>
+          </div>
+        </a>
+
+        <!-- Desktop Menu -->
+        <div id="desktopMenu" class="hidden md:flex items-center gap-6 text-sm font-medium">
+          <a href="#katalog" class="home-only hover:text-amber-400 transition">Katalog</a>
+          <a href="#cara-kerja" class="home-only hover:text-amber-400 transition">Cara Kerja & Fee</a>
+          <a href="#daftar" class="home-only hover:text-amber-400 transition">Daftar Reseller</a>
+          <a href="#showroom" class="home-only hover:text-amber-400 transition">Showroom</a>
+          <button onclick="navAccount()" id="btnAccount" class="px-4 py-2 rounded-lg bg-amber-500 text-slate-900 font-bold">Masuk</button>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-label="Buka menu" class="p-2 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition">
+          <i class="fa-solid fa-bars text-xl"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileMenu" class="hidden fixed inset-0 z-50 bg-slate-950/60" onclick="if(event.target===this)toggleMobileMenu()">
+      <aside class="ml-auto h-full w-72 max-w-[85%] bg-slate-900 p-4 overflow-y-auto text-sm">
+        <div class="flex justify-between items-start mb-4 pb-4 border-b border-slate-800"><div id="drawerUser"></div><button onclick="toggleMobileMenu()" aria-label="Tutup menu" class="p-2"><i class="fa-solid fa-xmark text-lg"></i></button></div>
+        <div id="drawerItems" class="space-y-1"></div>
+      </aside>
+    </div>
+  </nav>
+
+  <!-- Main Public & Reseller Content -->
+  <main id="publicMain" class="flex-1">
+
+    <!-- Hero Section (Hidden in Reseller Mode) -->
+    <section id="heroSection" class="home-only relative bg-slate-900 text-white overflow-hidden">
+      <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-amber-500/20 via-slate-900 to-slate-900"></div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 relative z-10">
+        <div class="grid md:grid-cols-2 gap-10 items-center">
+          <div>
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 text-amber-400 text-xs font-bold tracking-wide uppercase border border-amber-500/30 mb-5">
+              <i class="fa-solid fa-handshake"></i> Program Kemitraan Resmi
+            </span>
+            <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight tracking-tight mb-5">
+              Bantu Jual Mobil Kami, <span class="text-amber-400">Raih Fee Jutaan Rupiah</span>
+            </h1>
+            <p class="text-slate-300 text-base sm:text-lg leading-relaxed mb-8">
+              Gabung menjadi reseller resmi <strong>BagasMobilIndo</strong> tanpa modal. Cukup promosikan stok pilihan kami ke relasi atau media sosial, pembeli cek unit di showroom, transaksi selesai, komisi langsung cair.
+            </p>
+            <div class="flex flex-wrap gap-3">
+              <a href="#daftar" class="px-6 py-3.5 rounded-xl bg-amber-500 text-slate-900 font-bold hover:bg-amber-400 transition shadow-lg shadow-amber-500/20 inline-flex items-center gap-2">
+                <i class="fa-solid fa-user-plus"></i> Daftar Jadi Reseller
+              </a>
+              <a href="#katalog" class="px-6 py-3.5 rounded-xl bg-slate-800 text-white font-semibold border border-slate-700 hover:bg-slate-700 transition inline-flex items-center gap-2">
+                <i class="fa-solid fa-car"></i> Lihat Katalog
+              </a>
+            </div>
+          </div>
+          <div class="hidden md:block">
+            <div class="relative rounded-2xl overflow-hidden shadow-2xl border border-slate-700/80">
+              <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1000&q=80" alt="Showroom BagasMobilIndo" class="w-full h-80 object-cover" />
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-transparent flex items-end p-6">
+                <div class="flex items-center justify-between w-full">
+                  <div>
+                    <div class="text-xs text-amber-400 font-semibold uppercase tracking-wider">Bagi Hasil Transparan</div>
+                    <div class="text-xl font-bold text-white">Rp 2.000.000 – Rp 7.500.000 / Unit</div>
+                  </div>
+                  <div class="w-12 h-12 rounded-full bg-amber-500 text-slate-900 flex items-center justify-center text-xl font-bold">
+                    <i class="fa-solid fa-check"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Katalog Section -->
+    <section id="katalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-14">
+      <!-- Header Katalog (Hidden in Reseller Mode for pure catalog view) -->
+      <div id="catalogHeader" class="home-only mb-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <p class="text-amber-600 font-bold text-xs tracking-widest uppercase mb-1">Stok Ready Showroom</p>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Katalog Mobil Siap Promosi</h2>
+            <p class="text-slate-600 mt-1 text-sm sm:text-base">
+              Pilih unit di bawah ini, klik <strong>Detail Unit</strong> untuk melihat kondisi lengkap atau menyalin teks promosi.
+            </p>
+          </div>
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-slate-200 shadow-sm text-sm font-semibold text-slate-700 self-start">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+            <span id="unitCountLabel">Menampilkan 0 unit tersedia</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search & Filter Bar -->
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 mb-6 flex flex-col md:flex-row gap-3 items-stretch md:items-center">
+        <div class="relative flex-1">
+          <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+          <input type="text" id="searchInput" oninput="renderCatalog()" placeholder="Cari mobil (misal: Avanza, Pajero, Brio...)" class="w-full pl-11 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-amber-500 text-sm" />
+        </div>
+        <div class="flex gap-2 overflow-x-auto hide-scrollbar pb-1 md:pb-0" id="categoryFilters">
+          <button onclick="setCategory('Semua')" data-cat="Semua" class="cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white whitespace-nowrap transition">Semua</button>
+          <button onclick="setCategory('MPV')" data-cat="MPV" class="cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap transition">MPV</button>
+          <button onclick="setCategory('SUV')" data-cat="SUV" class="cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap transition">SUV</button>
+          <button onclick="setCategory('Hatchback')" data-cat="Hatchback" class="cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap transition">Hatchback</button>
+          <button onclick="setCategory('Sedan')" data-cat="Sedan" class="cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap transition">Sedan</button>
+        </div>
+      </div>
+
+      <!-- Cars Grid -->
+      <div id="carsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Empty State -->
+      <div id="emptyCatalog" class="hidden text-center py-16 bg-white rounded-2xl border border-dashed border-slate-300">
+        <i class="fa-solid fa-car-burst text-4xl text-slate-300 mb-3"></i>
+        <p class="text-slate-600 font-semibold">Mobil tidak ditemukan</p>
+        <p class="text-slate-400 text-sm mt-1">Coba kata kunci atau kategori lain.</p>
+      </div>
+    </section>
+
+    <!-- Cara Kerja & Fee Section (Hidden in Reseller Mode) -->
+    <section id="cara-kerja" class="home-only bg-slate-900 text-white py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <p class="text-amber-400 font-bold text-xs tracking-widest uppercase mb-2">Skema Kemitraan</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold">Cara Kerja & Bagi Hasil</h2>
+          <p class="text-slate-400 mt-2 text-sm sm:text-base">Cukup 4 langkah sederhana untuk mulai mendapatkan penghasilan tambahan dari penjualan mobil bekas berkualitas.</p>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-6">
+            <div class="w-11 h-11 rounded-xl bg-amber-500 text-slate-900 font-extrabold flex items-center justify-center mb-4">1</div>
+            <h3 class="font-bold text-lg mb-2">Daftar Gratis</h3>
+            <p class="text-slate-400 text-sm leading-relaxed">Isi formulir reseller di bawah ini. Tidak ada biaya pendaftaran atau target bulanan.</p>
+          </div>
+          <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-6">
+            <div class="w-11 h-11 rounded-xl bg-amber-500 text-slate-900 font-extrabold flex items-center justify-center mb-4">2</div>
+            <h3 class="font-bold text-lg mb-2">Promosikan Unit</h3>
+            <p class="text-slate-400 text-sm leading-relaxed">Gunakan katalog ini (aktifkan <strong>Mode Reseller</strong> agar tanpa info fee saat ditunjukkan ke pembeli).</p>
+          </div>
+          <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-6">
+            <div class="w-11 h-11 rounded-xl bg-amber-500 text-slate-900 font-extrabold flex items-center justify-center mb-4">3</div>
+            <h3 class="font-bold text-lg mb-2">Cek di Showroom</h3>
+            <p class="text-slate-400 text-sm leading-relaxed">Arahkan calon pembeli datang ke showroom BagasMobilIndo untuk cek unit & test drive.</p>
+          </div>
+          <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-6">
+            <div class="w-11 h-11 rounded-xl bg-amber-500 text-slate-900 font-extrabold flex items-center justify-center mb-4">4</div>
+            <h3 class="font-bold text-lg mb-2">Fee Langsung Cair</h3>
+            <p class="text-slate-400 text-sm leading-relaxed">Begitu transaksi lunas / serah terima unit, bagi hasil langsung ditransfer ke rekening Anda.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Daftar Reseller Section (Hidden in Reseller Mode) -->
+    <section id="daftar" class="home-only max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden">
+        <div class="bg-slate-900 text-white p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="text-amber-400 font-bold text-xs uppercase tracking-widest">Formulir Registrasi</span>
+            <h2 class="text-2xl font-extrabold mt-1">Daftar Reseller BagasMobilIndo</h2>
+          </div>
+          <div class="w-12 h-12 rounded-2xl bg-amber-500/20 text-amber-400 flex items-center justify-center text-2xl shrink-0">
+            <i class="fa-solid fa-id-card"></i>
+          </div>
+        </div>
+        <div class="p-6 text-center"><button onclick="openAuth('daftar')" class="px-6 py-3 rounded-xl bg-amber-500 text-slate-900 font-bold text-sm">Buat akun reseller</button></div>
+      </div>
+    </section>
+
+    <!-- Showroom Section (Hidden in Reseller Mode) -->
+    <section id="showroom" class="home-only bg-slate-100 border-t border-slate-200 py-14">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid md:grid-cols-2 gap-8 items-center">
+          <div>
+            <p class="text-amber-600 font-bold text-xs tracking-widest uppercase mb-2">Kunjungi Kami</p>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-4">Showroom BagasMobilIndo</h2>
+            <p class="text-slate-600 text-sm sm:text-base mb-6">
+              Untuk pengecekan fisik, negosiasi langsung, dan test drive, silakan ajak calon pembeli datang langsung ke lokasi showroom kami.
+            </p>
+            <div class="space-y-3 text-sm text-slate-700">
+              <div class="flex items-start gap-3">
+                <i class="fa-solid fa-location-dot text-amber-500 mt-1"></i>
+                <span>Jl. Raya Utama Otomotif No. 88, Serang, Banten (Bisa disesuaikan di kode)</span>
+              </div>
+              <div class="flex items-start gap-3">
+                <i class="fa-solid fa-clock text-amber-500 mt-1"></i>
+                <span>Buka Setiap Hari: 08.30 – 17.30 WIB</span>
+              </div>
+              <div class="flex items-start gap-3">
+                <i class="fa-brands fa-whatsapp text-emerald-600 mt-1"></i>
+                <span>0812-3456-7890 (Admin BagasMobilIndo)</span>
+              </div>
+            </div>
+          </div>
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm text-center">
+            <div class="w-16 h-16 rounded-2xl bg-slate-900 text-amber-400 flex items-center justify-center text-3xl mx-auto mb-4">
+              <i class="fa-solid fa-map-location-dot"></i>
+            </div>
+            <h3 class="font-bold text-lg text-slate-900">Siap Jadwalkan Kunjungan?</h3>
+            <p class="text-slate-500 text-sm mt-1 mb-5">Hubungi admin sebelum datang agar unit yang diminati disiapkan.</p>
+            <a href="https://wa.me/6281234567890?text=Halo%20Admin%20BagasMobilIndo%2C%20saya%20ingin%20tanya%20unit%20dan%20jadwal%20cek%20showroom." target="_blank" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald-600 text-white font-bold text-sm hover:bg-emerald-500 transition">
+              <i class="fa-brands fa-whatsapp text-lg"></i> Chat WhatsApp Admin
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Admin Dashboard View -->
+  <section id="adminMain" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <!-- Admin Header -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-5 border-b border-slate-200">
+      <div>
+        <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-slate-900 text-amber-400 text-[11px] font-bold uppercase tracking-wider mb-1">
+          <i class="fa-solid fa-shield-halved"></i> Panel Kontrol Admin
+        </div>
+        <h1 class="text-2xl font-extrabold text-slate-900">Dashboard BagasMobilIndo</h1>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button onclick="setView('home')" class="px-4 py-2 rounded-xl bg-white border border-slate-300 text-slate-700 text-xs font-bold hover:bg-slate-100 transition flex items-center gap-2">
+          <i class="fa-solid fa-globe"></i> Lihat Website
+        </button>
+        </div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+        <div class="text-xs font-semibold text-slate-500 uppercase">Total Unit</div>
+        <div id="statTotalCars" class="text-2xl font-extrabold text-slate-900 mt-1">0</div>
+      </div>
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+        <div class="text-xs font-semibold text-emerald-600 uppercase">Unit Ready</div>
+        <div id="statReadyCars" class="text-2xl font-extrabold text-emerald-600 mt-1">0</div>
+      </div>
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+        <div class="text-xs font-semibold text-rose-600 uppercase">Terjual</div>
+        <div id="statSoldCars" class="text-2xl font-extrabold text-rose-600 mt-1">0</div>
+      </div>
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+        <div class="text-xs font-semibold text-amber-600 uppercase">Reseller Terdaftar</div>
+        <div id="statTotalResellers" class="text-2xl font-extrabold text-amber-600 mt-1">0</div>
+      </div>
+    </div>
+
+    <!-- Admin Tabs -->
+    <div class="overflow-x-auto whitespace-nowrap flex gap-2 mb-6 border-b border-slate-200">
+      <button onclick="switchAdminTab('cars')" id="tabBtnCars" class="px-5 py-3 text-sm font-bold border-b-2 border-slate-900 text-slate-900 transition">
+        <i class="fa-solid fa-car mr-2"></i>Kelola Mobil
+      </button>
+      <button onclick="switchAdminTab('follow')" id="tabBtnFollow" class="px-5 py-3 text-sm font-bold border-b-2 border-transparent text-slate-500">Perlu Follow Up <span id="tabBadge"></span></button>
+      <button onclick="switchAdminTab('resellers')" id="tabBtnResellers" class="px-5 py-3 text-sm font-bold border-b-2 border-transparent text-slate-500">Data Reseller</button>
+      <button onclick="switchAdminTab('withdraw')" id="tabBtnWithdraw" class="px-5 py-3 text-sm font-bold border-b-2 border-transparent text-slate-500">Penarikan Komisi <span id="wdBadge"></span></button>
+    </div>
+
+    <!-- Tab: Kelola Mobil -->
+    <div id="adminTabCars">
+      <div class="flex justify-between items-center mb-4">
+        <h2 class="font-bold text-slate-800">Daftar Stok Mobil</h2>
+        <button onclick="openCarFormModal()" class="px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold hover:bg-slate-800 transition flex items-center gap-2">
+          <i class="fa-solid fa-plus"></i> Tambah Mobil Baru
+        </button>
+      </div>
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-x-auto">
+        <table class="w-full text-left text-sm">
+          <thead class="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
+            <tr>
+              <th class="px-4 py-3">Unit</th>
+              <th class="px-4 py-3">Kategori</th>
+              <th class="px-4 py-3">Harga</th>
+              <th class="px-4 py-3">KM</th>
+              <th class="px-4 py-3">Status</th>
+              <th class="px-4 py-3 text-right">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="adminCarsTableBody" class="divide-y divide-slate-100">
+            <!-- Populated by JS -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Tab: Data Reseller -->
+    <div id="adminTabFollow" class="hidden"><div id="fuList" class="bg-white rounded-xl border border-slate-200 p-2 text-slate-800 text-sm">Belum ada data.</div></div>
+    <div id="adminTabWithdraw" class="hidden"><h3 class="font-bold text-lg mb-3 text-slate-800">Pengajuan Penarikan Komisi</h3><div id="wdList"></div></div>
+    <div id="adminTabResellers" class="hidden">
+      <div class="flex justify-between items-center mb-4">
+        <h2 class="font-bold text-slate-800">Reseller Terdaftar</h2>
+      </div>
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-x-auto">
+        <table class="w-full text-left text-sm">
+          <thead class="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
+            <tr>
+              <th class="px-4 py-3">ID</th>
+              <th class="px-4 py-3">Nama</th>
+              <th class="px-4 py-3">WhatsApp</th>
+              <th class="px-4 py-3">Kota</th>
+              <th class="px-4 py-3">Email</th>
+              <th class="px-4 py-3 text-right">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="adminResellersTableBody" class="divide-y divide-slate-100">
+            <!-- Populated by JS -->
+          </tbody>
+        </table>
+      </div>
+      <div id="emptyResellers" class="hidden text-center py-12 bg-white rounded-2xl border border-dashed border-slate-300 mt-4">
+        <p class="text-slate-500 text-sm">Belum ada reseller yang mendaftar melalui formulir.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="mainFooter" class="bg-slate-900 text-slate-400 text-xs py-6 border-t border-slate-800 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <div>&copy; 2026 <strong class="text-white">BagasMobilIndo</strong>. Hak cipta dilindungi.</div>
+      </div>
+  </footer>
+
+  <!-- Car Detail Modal -->
+  <div id="carModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+      <div class="relative">
+        <img id="modalCarImg" src="" alt="" class="w-full h-64 sm:h-72 object-cover" />
+        <button onclick="closeCarModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-900/70 text-white hover:bg-slate-900 flex items-center justify-center transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+        <span id="modalCarBadge" class="absolute bottom-4 left-4 px-3 py-1 rounded-full text-xs font-bold bg-amber-500 text-slate-900 shadow"></span>
+      </div>
+      <div class="p-6">
+        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2 mb-4">
+          <div>
+            <h3 id="modalCarTitle" class="text-2xl font-extrabold text-slate-900"></h3>
+            <p id="modalCarSub" class="text-sm text-slate-500 mt-0.5"></p>
+          </div>
+          <div id="modalCarPrice" class="text-xl font-extrabold text-amber-600"></div>
+        </div>
+        <div class="grid grid-cols-3 gap-3 mb-5 text-center">
+          <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+            <div class="text-[11px] text-slate-400 uppercase font-semibold">Tahun</div>
+            <div id="modalCarYear" class="font-bold text-slate-800 text-sm mt-0.5"></div>
+          </div>
+          <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+            <div class="text-[11px] text-slate-400 uppercase font-semibold">Kilometer</div>
+            <div id="modalCarKm" class="font-bold text-slate-800 text-sm mt-0.5"></div>
+          </div>
+          <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+            <div class="text-[11px] text-slate-400 uppercase font-semibold">Transmisi</div>
+            <div id="modalCarTrans" class="font-bold text-slate-800 text-sm mt-0.5"></div>
+          </div>
+        </div>
+        <div class="mb-6">
+          <h4 class="text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Kondisi & Keterangan</h4>
+          <p id="modalCarCond" class="text-sm text-slate-600 leading-relaxed bg-slate-50 p-4 rounded-xl border border-slate-100"></p>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <button onclick="copyPromoText()" id="btnCopyPromo" class="col-span-2 flex-1 py-3 rounded-xl bg-slate-900 text-white font-bold text-sm hover:bg-slate-800 transition flex items-center justify-center gap-2">
+            <i class="fa-regular fa-copy"></i> Salin Teks Promosi
+          </button>
+          <a id="modalWaLink" href="#" target="_blank" class="flex-1 py-3 rounded-xl bg-emerald-600 text-white font-bold text-sm hover:bg-emerald-500 transition flex items-center justify-center gap-2">
+            <i class="fa-brands fa-whatsapp text-lg"></i> Tanya Showroom
+          </a>
+          <button id="btnFollow" onclick="openFollowForm()" class="hidden flex-1 py-3 rounded-xl bg-amber-500 text-slate-900 font-bold text-sm"><i class="fa-solid fa-user-plus"></i> Follow Up</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin PIN Auth Modal -->
+  <div id="authModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 flex items-center justify-center p-4">
+    <form onsubmit="submitAuth(event)" class="bg-white rounded-2xl w-full max-w-sm max-h-[90vh] overflow-y-auto p-6 space-y-3 text-sm">
+      <div class="flex justify-between"><h3 id="authTitle" class="text-lg font-extrabold text-slate-900"></h3><button type="button" onclick="hide('authModal')" aria-label="Tutup" class="text-slate-400"><i class="fa-solid fa-xmark text-xl"></i></button></div>
+      <div id="regFields" class="space-y-3"><label class="block text-xs font-bold text-slate-700">Nama lengkap<input id="aName" type="text"  class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 outline-none focus:ring-2 focus:ring-amber-500"/></label><label class="block text-xs font-bold text-slate-700">Nomor WhatsApp<input id="aPhone" type="tel"  class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 outline-none focus:ring-2 focus:ring-amber-500"/></label><label class="block text-xs font-bold text-slate-700">Kota<input id="aCity" type="text"  class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 outline-none focus:ring-2 focus:ring-amber-500"/></label></div>
+      <label class="block text-xs font-bold text-slate-700">Email<input id="aEmail" type="email" required class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 outline-none focus:ring-2 focus:ring-amber-500"/></label><label class="block text-xs font-bold text-slate-700">Password (minimal 6 karakter)<input id="aPass" type="password" required minlength=6 class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 outline-none focus:ring-2 focus:ring-amber-500"/></label>
+      <p id="authError" class="text-xs text-rose-600"></p>
+      <button id="authSubmit" class="w-full py-3 rounded-xl bg-amber-500 text-slate-900 font-bold"></button>
+      <button type="button" id="authSwitch" class="w-full text-xs font-bold text-slate-600 underline"></button>
+    </form>
+  </div>
+  <div id="panelModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl w-full max-w-md max-h-[85vh] overflow-y-auto p-6 text-sm text-slate-800">
+      <div class="flex justify-between mb-4"><h3 id="panelTitle" class="text-lg font-extrabold"></h3><button onclick="hide('panelModal')" aria-label="Tutup" class="text-slate-400"><i class="fa-solid fa-xmark text-xl"></i></button></div>
+      <div id="panelBody"></div>
+    </div>
+  </div>
+  <div id="pickModal" role="dialog" aria-modal="true" class="hidden fixed inset-0 flex items-center justify-center p-6" style="z-index:70;background:rgba(2,6,23,.6)">
+    <div id="pickList" style="background:#fff;color:#000;border-radius:16px;width:100%;max-width:20rem;max-height:70vh;overflow-y:auto"></div>
+  </div>
+  <div id="askModal" role="dialog" aria-modal="true" class="hidden fixed inset-0 bg-slate-950/70 flex items-center justify-center p-6" style="z-index:60">
+    <div class="bg-white rounded-2xl w-full max-w-xs p-6">
+      <p id="askText" class="text-sm text-slate-700 mb-5"></p>
+      <div class="flex gap-3">
+        <button id="askNo" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-sm">Batal</button>
+        <button id="askYes" class="flex-1 py-2.5 rounded-xl bg-amber-500 text-slate-900 font-bold text-sm">Oke</button>
+      </div>
+    </div>
+  </div>
+  <div id="carFormModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="carFormTitle" class="text-lg font-extrabold text-slate-900">Tambah Mobil Baru</h3>
+        <button onclick="closeCarFormModal()" class="text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark text-xl"></i></button>
+      </div>
+      <form id="carForm" onsubmit="saveCar(event)" class="space-y-3.5 text-sm">
+        <input type="hidden" id="editCarId" />
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Nama Unit *</label>
+          <input type="text" id="fName" required placeholder="Contoh: Toyota Avanza 1.5 G" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 focus:ring-2 focus:ring-amber-500 outline-none" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Kategori *</label>
+            <select id="fCategory" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 outline-none">
+              <option value="MPV">MPV</option>
+              <option value="SUV">SUV</option>
+              <option value="Hatchback">Hatchback</option>
+              <option value="Sedan">Sedan</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Status *</label>
+            <select id="fStatus" onchange="toggleSeller()" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 outline-none">
+              <option value="Ready">Ready</option>
+              <option value="Terjual">Terjual</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Tahun *</label>
+            <input type="number" id="fYear" required placeholder="2021" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Kilometer *</label>
+            <input type="text" id="fKm" required placeholder="35.000 km" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Transmisi *</label>
+            <select id="fTrans" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 outline-none">
+              <option value="AT">AT (Matic)</option>
+              <option value="MT">MT (Manual)</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Harga (Rp) *</label>
+          <input type="number" id="fPrice" required placeholder="195000000" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 outline-none" />
+        </div>
+        <div id="sellerBox" class="hidden"><label class="block text-xs font-bold text-slate-700 mb-1" for="fSeller">Terjual oleh reseller</label><select id="fSeller" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 outline-none"></select></div>
+        <div class="p-3 rounded-xl bg-amber-50 border border-amber-200"><label class="block text-xs font-bold text-slate-700 mb-1" for="fFee">Fee untuk Reseller (Rp) *</label><input type="number" min="0" id="fFee" required placeholder="2000000" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 outline-none" /></div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">URL Foto *</label>
+          <input type="url" id="fImage" required placeholder="https://..." class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Kondisi & Keterangan *</label>
+          <textarea id="fCond" rows="3" required placeholder="Pajak panjang, servis rutin, bebas tabrak & banjir..." class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 outline-none"></textarea>
+        </div>
+        <div class="flex gap-2 pt-2">
+          <button type="button" onclick="closeCarFormModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold hover:bg-slate-200 transition">Batal</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-amber-500 text-slate-900 font-bold hover:bg-amber-400 transition">Simpan Unit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Default Seed Data
+    const defaultCars = [
+      {
+        id: 1,
+        name: "Toyota Avanza 1.5 G CVT",
+        category: "MPV",
+        year: 2022,
+        km: "28.400 km",
+        transmission: "AT",
+        price: 215000000,
+        status: "Ready",
+        image: "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=900&q=80",
+        condition: "Tangan pertama dari baru, pajak panjang, servis record bengkel resmi Toyota, interior bersih wangi, bebas tabrak & banjir."
+      },
+      {
+        id: 2,
+        name: "Mitsubishi Pajero Sport Dakar 4x2",
+        category: "SUV",
+        year: 2020,
+        km: "45.000 km",
+        transmission: "AT",
+        price: 465000000,
+        status: "Ready",
+        image: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=900&q=80",
+        condition: "Sunroof aktif, ban masih tebal 85%, kaki-kaki senyap, mesin diesel bertenaga, siap pakai luar kota."
+      },
+      {
+        id: 3,
+        name: "Honda Brio RS Urbanite",
+        category: "Hatchback",
+        year: 2021,
+        km: "31.200 km",
+        transmission: "AT",
+        price: 178000000,
+        status: "Ready",
+        image: "https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=900&q=80",
+        condition: "Body mulus full orisinil, irit BBM, cocok untuk harian di dalam kota, surat-surat lengkap BPKB & STNK ready."
+      },
+      {
+        id: 4,
+        name: "Toyota Innova Reborn 2.4 V Diesel",
+        category: "MPV",
+        year: 2019,
+        km: "62.000 km",
+        transmission: "AT",
+        price: 342000000,
+        status: "Ready",
+        image: "https://images.unsplash.com/photo-1553440569-bcc63803a83d?auto=format&fit=crop&w=900&q=80",
+        condition: "Kabin lega & nyaman, AC dingin menggigil, jok rapi, surat-surat terjamin keasliannya."
+      },
+      {
+        id: 5,
+        name: "Honda Civic Turbo 1.5",
+        category: "Sedan",
+        year: 2019,
+        km: "39.500 km",
+        transmission: "AT",
+        price: 368000000,
+        status: "Ready",
+        image: "https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=900&q=80",
+        condition: "Tampilan sporty, turbo responsif, perawatan rutin, kondisi siap langsung gas."
+      },
+      {
+        id: 6,
+        name: "Toyota Fortuner 2.4 VRZ",
+        category: "SUV",
+        year: 2021,
+        km: "41.800 km",
+        transmission: "AT",
+        price: 489000000,
+        status: "Ready",
+        image: "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=900&q=80",
+        condition: "Unit gagah & terawat, interior kulit mulus, bebas laka, siap cek langsung di showroom."
+      }
+    ];
+
+    const ADMIN_WA = "6281234567890";
+    const firebaseConfig = {
+      apiKey: "AIzaSyDuMKV0_KlJJUtflSrX1zxjc2pcJqEuPOg",
+      authDomain: "showroom-online-3cf9f.firebaseapp.com",
+      databaseURL: "https://showroom-online-3cf9f-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "showroom-online-3cf9f",
+      storageBucket: "showroom-online-3cf9f.firebasestorage.app",
+      messagingSenderId: "946780072378",
+      appId: "1:946780072378:web:1a9f320610c9e1a1add583"
+    };
+    const FB = !!firebaseConfig.apiKey && !!window.firebase;
+    let auth, db, user = null, fees = {}, registering = false, authMode = "masuk", stopFees, stopUsers;
+    if (FB) { firebase.initializeApp(firebaseConfig); auth = firebase.auth(); db = firebase.firestore(); }
+    const esc = t => String(t ?? "").replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+    const $ = id => document.getElementById(id);
+    const hide = id => $(id).classList.add("hidden");
+    const show = id => $(id).classList.remove("hidden");
+
+    let cars = JSON.parse(localStorage.getItem("bmi_cars")) || defaultCars;
+    let resellers = [];
+    ["bmi_resellers", "bmi_fees", "bmi_sales"].forEach(k => localStorage.removeItem(k));
+    let isResellerMode = false;
+    if (!FB) fees = JSON.parse(localStorage.getItem("bmi_fees")) || {};
+    let currentCategory = "Semua";
+    let currentModalCar = null;
+
+    function saveStorage() {
+      localStorage.setItem("bmi_cars", JSON.stringify(cars));
+      if (!FB) {
+                localStorage.setItem("bmi_fees", JSON.stringify(fees));
+      } else if (user?.role === "admin") {
+        Promise.all([db.doc("app/catalog").set({ cars }), db.doc("private/fees").set(fees)])
+          .catch(err => ask("Gagal menyimpan ke Firebase: " + err.message));
+      }
+    }
+
+    let sales = FB ? {} : JSON.parse(localStorage.getItem("bmi_sales")) || {};
+    let followups = [], stopFu, followCar, stopSales, stopWd, withdrawals = [];
+    const sellers = () => resellers.filter(r => r.active);
+
+    function setSale(carId, sale) {
+      if (sale) sales[carId] = sale; else delete sales[carId];
+      if (!FB) return localStorage.setItem("bmi_sales", JSON.stringify(sales));
+      const ref = db.doc("sales/" + carId);
+      (sale ? ref.set(sale) : ref.delete()).catch(err => ask("Gagal menyimpan penjualan: " + err.message));
+    }
+
+    function toggleSeller() { $("sellerBox").classList.toggle("hidden", $("fStatus").value !== "Terjual"); }
+
+    function openPicker(select) {
+      $("pickList").replaceChildren(...[...select.options].map(o => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.style.cssText = "display:flex;justify-content:space-between;width:100%;padding:14px 18px;font-size:15px;color:#000;background:#fff;border-bottom:1px solid #e2e8f0;text-align:left";
+        const label = document.createElement("span"), mark = document.createElement("span");
+        label.textContent = o.text;
+        mark.textContent = o.selected ? "●" : "○";
+        mark.style.color = o.selected ? "#f59e0b" : "#94a3b8";
+        b.append(label, mark);
+        b.onclick = () => {
+          hide("pickModal");
+          if (select.value !== o.value) { select.value = o.value; select.dispatchEvent(new Event("change", { bubbles: true })); }
+        };
+        return b;
+      }));
+      show("pickModal");
+    }
+    ["mousedown", "keydown"].forEach(type => document.addEventListener(type, e => {
+      const select = e.target.closest?.("select");
+      if (!select || (type === "keydown" && !["Enter", " ", "ArrowDown", "ArrowUp"].includes(e.key))) return;
+      e.preventDefault();
+      openPicker(select);
+    }, true));
+    document.addEventListener("click", e => { if (e.target.id === "pickModal") hide("pickModal"); });
+
+    function ask(text, yesNo = false) {
+      return new Promise(done => {
+        $("askText").textContent = text;
+        $("askNo").classList.toggle("hidden", !yesNo);
+        const close = ok => { hide("askModal"); done(ok); };
+        $("askYes").onclick = () => close(true);
+        $("askNo").onclick = () => close(false);
+        show("askModal");
+      });
+    }
+
+    const feeText = id => fees[id] != null ? formatRupiah(fees[id]) : "Belum diatur";
+
+    function formatRupiah(num) {
+      return "Rp " + Number(num).toLocaleString("id-ID");
+    }
+
+    // View Management
+    function setView(view) {
+      const publicMain = document.getElementById("publicMain");
+      const adminMain = document.getElementById("adminMain");
+      const footer = document.getElementById("mainFooter");
+
+      if (view === "admin") {
+        publicMain.classList.add("hidden");
+        adminMain.classList.remove("hidden");
+        footer.classList.remove("hidden");
+        renderAdmin();
+      } else {
+        adminMain.classList.add("hidden");
+        publicMain.classList.remove("hidden");
+        footer.classList.remove("hidden");
+        applyResellerModeUI();
+        renderCatalog();
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function applyResellerModeUI() {
+      document.querySelectorAll(".home-only").forEach(el => el.classList.toggle("hidden", isResellerMode));
+      $("brandSubtitle").textContent = isResellerMode ? "Katalog Reseller" : "Program Reseller Resmi";
+      $("btnAccount").textContent = user ? user.name : "Masuk";
+    }
+
+    function navAccount() { user ? toggleMobileMenu() : openAuth("masuk"); }
+
+    function renderDrawer() {
+      const item = (icon, label, js) => `<button onclick="toggleMobileMenu();${js}" class="w-full text-left px-3 py-3 rounded-lg hover:bg-slate-800"><i class="fa-solid fa-${icon} w-6 text-amber-400"></i>${label}</button>`;
+      const go = id => `setView('home');setTimeout(()=>$('${id}').scrollIntoView(),50)`;
+      $("drawerUser").innerHTML = user ? `<b>${esc(user.name)}</b><div class="text-xs text-slate-400">${user.role === "admin" ? "Admin" : "Reseller"}</div>` : "<b>Menu</b>";
+      let h = "";
+      if (user?.role === "reseller") {
+        const mine = Object.values(sales).filter(x => x.uid === (user.uid || user.email));
+        h += `<div class="rounded-xl bg-slate-800 border border-slate-700 p-4 mb-3"><div class="text-xs text-slate-300">Pendapatan komisi saya</div><div class="text-2xl font-extrabold text-amber-400">${formatRupiah(mine.reduce((t, x) => t + x.fee, 0))}</div><div class="text-xs text-slate-300">${mine.length} unit terjual</div></div>`;
+      }
+      h += item("car", "Katalog", go("katalog"));
+      if (!user) h += item("circle-info", "Cara Kerja & Fee", go("cara-kerja")) + item("user-plus", "Daftar Reseller", go("daftar")) + item("location-dot", "Showroom", go("showroom")) + item("right-to-bracket", "Login", "openAuth('masuk')");
+      else {
+        if (user.role === "admin") h += item("shield-halved", "Dashboard Admin", "goTab('cars')") + item("phone", "Follow-Up" + badge(), "goTab('follow')") + item("users", "Data Reseller", "goTab('resellers')") + item("money-bill-transfer", "Pengajuan Penarikan Komisi" + badge(wdCount()), "goTab('withdraw')");
+        else h += item("user", "Profil", "openPanel('profil')") + item("phone", "Follow-Up", "openPanel('myfollow')") + item("wallet", "Komisi", "openPanel('komisi')");
+        h += item("right-from-bracket", "Keluar", "logout()");
+      }
+      $("drawerItems").innerHTML = h;
+    }
+
+    function saldo(uid) {
+      const total = Object.values(sales).filter(x => x.uid === uid).reduce((t, x) => t + x.fee, 0);
+      const used = withdrawals.filter(w => w.uid === uid && w.status !== "Ditolak").reduce((t, w) => t + w.amount, 0);
+      return { total, sisa: total - used };
+    }
+
+    function komisiHtml() {
+      const { total, sisa } = saldo(user.uid);
+      const mine = withdrawals.filter(w => w.uid === user.uid).sort((a, b) => b.time - a.time);
+      const pending = mine.some(w => w.status === "Diproses");
+      const input = (id, label, extra = "") => `<label class="block text-xs font-bold">${label}<input id="${id}" required ${extra} class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 font-normal"></label>`;
+      return `<div class="rounded-xl bg-slate-900 text-white p-4"><div class="text-xs text-slate-300">Pendapatan komisi saya</div><div class="text-2xl font-extrabold text-amber-400">${formatRupiah(total)}</div><div class="text-xs text-slate-300">Bisa ditarik: ${formatRupiah(sisa)}</div></div>
+        <h4 class="font-extrabold mt-5 mb-2">Penarikan komisi</h4>
+        <form onsubmit="tarikKomisi(event)" class="space-y-3 p-4 rounded-xl border border-slate-200">
+          ${input("wBank", "Nama Bank")}${input("wHolder", "Nama Penerima")}${input("wAccount", "Nomor Rekening", 'inputmode="numeric"')}
+          ${input("wProof", "Foto/Screenshot bukti kepemilikan rekening", 'type="file" accept="image/*"')}
+          <p id="wMsg" class="text-xs text-slate-500">${pending ? "Permintaan sebelumnya masih diproses." : sisa > 0 ? "Seluruh saldo akan ditarik." : "Belum ada saldo yang bisa ditarik."}</p>
+          <button id="wBtn" ${pending || sisa <= 0 ? "disabled" : ""} class="w-full py-3 rounded-xl bg-amber-500 font-bold disabled:opacity-50">Ajukan penarikan</button>
+        </form>`
+        + mine.map(w => `<div class="flex justify-between py-3 border-b border-slate-100"><span>${esc(w.date)} · ${esc(w.bank)}<span class="block text-xs text-slate-500">${w.status}</span></span><b>${formatRupiah(w.amount)}</b></div>`).join("");
+    }
+
+    async function kecilkanFoto(file) {
+      const img = new Image();
+      img.src = URL.createObjectURL(file);
+      try { await img.decode(); } catch { throw { code: "foto" }; }
+      const k = Math.min(1, 1000 / Math.max(img.width, img.height));
+      const c = document.createElement("canvas");
+      c.width = img.width * k; c.height = img.height * k;
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      return c.toDataURL("image/jpeg", 0.7);
+    }
+
+    async function tarikKomisi(e) {
+      e.preventDefault();
+      $("wBtn").disabled = true;
+      try {
+        const proof = await kecilkanFoto($("wProof").files[0]);
+        const data = { uid: user.uid, name: user.name, bank: $("wBank").value.trim(), holder: $("wHolder").value.trim(), account: $("wAccount").value.trim(), proof, amount: saldo(user.uid).sisa, status: "Diproses", date: new Date().toLocaleDateString("id-ID"), time: Date.now() };
+        await db.collection("withdrawals").add(data);
+        e.target.reset();
+        openPanel("komisi");
+      } catch (err) {
+        console.error(err);
+        const sebab = { foto: "Foto tidak bisa dibaca. Pilih file JPG/PNG lain.", "permission-denied": "Ditolak server. Admin perlu mem-publish rules Firestore terbaru.", unavailable: "Tidak ada koneksi ke server." };
+        $("wMsg").textContent = sebab[err.code] || "Gagal mengirim (" + (err.code || err.message) + ")";
+        $("wBtn").disabled = false;
+      }
+    }
+
+    function renderWithdrawals() {
+      $("wdBadge").innerHTML = badge(wdCount());
+      $("wdList").innerHTML = [...withdrawals].sort((a, b) => b.time - a.time).map(w => `<div class="bg-white text-slate-800 rounded-xl border border-slate-200 p-4 mb-3 text-sm">
+          <b>${esc(w.name)} · ${formatRupiah(w.amount)}</b>
+          <div>${esc(w.bank)} · ${esc(w.account)} a.n. ${esc(w.holder)}</div>
+          <div class="text-xs text-slate-500">${esc(w.date)} · ${esc(w.status)} · Total komisi tercatat ${formatRupiah(saldo(w.uid).total)}</div>
+          <button onclick="lihatBukti('${w.id}')" class="mr-3 mt-2 text-xs font-bold underline">Lihat bukti</button>
+          ${w.status === "Diproses" ? `<button onclick="statusTarik('${w.id}', 'Dibayar')" class="mt-2 mr-2 px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs">Sudah dibayar</button><button onclick="statusTarik('${w.id}', 'Ditolak')" class="mt-2 px-3 py-1.5 rounded-lg bg-rose-600 text-white text-xs">Tolak</button>` : ""}
+        </div>`).join("") || '<p class="text-sm text-slate-500">Belum ada permintaan.</p>';
+    }
+
+    function lihatBukti(id) {
+      const w = withdrawals.find(x => x.id === id);
+      if (!w.proof.startsWith("data:image/")) return;
+      $("panelTitle").textContent = "Bukti rekening";
+      $("panelBody").innerHTML = `<img src="${esc(w.proof)}" alt="Bukti rekening" class="w-full">`;
+      show("panelModal");
+    }
+
+    function statusTarik(id, status) {
+      db.doc("withdrawals/" + id).update({ status }).catch(err => ask("Gagal: " + err.message));
+    }
+
+    const openCount = () => followups.filter(f => f.status !== "Closing").length;
+    const wdCount = () => withdrawals.filter(w => w.status === "Diproses").length;
+    const badge = (n = openCount()) => n ? `<span class="ml-2 inline-block min-w-[20px] px-1.5 rounded-full bg-rose-600 text-white text-xs text-center font-bold">${n}</span>` : "";
+
+    function goTab(tab) {
+      setView("admin");
+      switchAdminTab(tab);
+      setTimeout(() => $("tabBtnCars").parentElement.scrollIntoView(), 50);
+    }
+
+    function renderFollow() { $("fuList").innerHTML = followHtml(); $("tabBadge").innerHTML = badge(); }
+
+    function updateBadge() {
+      renderFollow();
+      const btn = document.querySelector('[aria-label="Buka menu"]');
+      btn.querySelector("span")?.remove();
+      if (user?.role === "admin") btn.insertAdjacentHTML("beforeend", badge(openCount() + wdCount()));
+      renderDrawer();
+    }
+
+    function openFollowForm() {
+      const input = (id, label, extra = "") => `<label class="block text-xs font-bold">${label}<input id="${id}" required ${extra} class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 font-normal"></label>`;
+      const car = followCar;
+      $("panelTitle").textContent = "Follow Up";
+      $("panelBody").innerHTML = `<p class="mb-3 font-bold">${esc(car.name)} (${car.year})</p>
+        <form onsubmit="sendFollow(event)" class="space-y-3">${input("cName", "Nama calon pembeli")}${input("cAddress", "Alamat")}${input("cPhone", "Nomor HP", 'type="tel" pattern="[0-9+ ]{9,16}"')}
+          <p id="cMsg" class="text-xs text-rose-600"></p>
+          <button id="cBtn" class="w-full py-3 rounded-xl bg-amber-500 font-bold">Kirim</button></form>`;
+      show("panelModal");
+    }
+
+    async function sendFollow(e) {
+      e.preventDefault();
+      $("cBtn").disabled = true;
+      try {
+        await db.collection("followups").add({ uid: user.uid, userCode: user.code || "", userName: user.name, carId: String(followCar.id), car: `${followCar.name} (${followCar.year})`, buyer: $("cName").value.trim(), address: $("cAddress").value.trim(), phone: $("cPhone").value.trim(), status: "Process", date: new Date().toLocaleDateString("id-ID"), time: Date.now() });
+        $("panelBody").innerHTML = '<p class="py-3">Data follow up sudah terkirim ke admin.</p>';
+      } catch (err) {
+        $("cMsg").textContent = "Gagal mengirim, coba lagi.";
+        $("cBtn").disabled = false;
+      }
+    }
+
+    function followHtml() {
+      if (!followups.length) return "Belum ada data.";
+      const cell = v => `<td class="p-2 border-b border-slate-100 align-top">${v}</td>`;
+      return `<div class="overflow-x-auto"><table class="text-xs text-left whitespace-nowrap"><thead><tr>${["Keterangan", "Calon pembeli", "No. HP", "Alamat", "Unit", "Reseller", "ID User"].map(h => `<th class="p-2 bg-slate-100">${h}</th>`).join("")}</tr></thead><tbody>`
+        + [...followups].sort((a, b) => b.time - a.time).map(f => "<tr>"
+          + cell(`<select onchange="setFollow('${f.id}', this.value)" class="border border-slate-200 rounded-lg p-1">${["Process", "Perlu Follow-up", "Closing"].map(x => `<option ${x === f.status ? "selected" : ""}>${x}</option>`).join("")}</select>`)
+          + cell(esc(f.buyer)) + cell(`<a class="text-emerald-600 font-bold" target="_blank" href="https://wa.me/${String(f.phone).replace(/\D/g, "").replace(/^0/, "62")}">${esc(f.phone)}</a>`)
+          + cell(esc(f.address)) + cell(esc(f.car)) + cell(esc(f.userName)) + cell(esc(f.userCode || f.uid)) + "</tr>").join("") + "</tbody></table></div>";
+    }
+
+    async function setFollow(id, status) {
+      const f = followups.find(x => x.id === id);
+      const car = cars.find(c => String(c.id) === f.carId);
+      const stop = msg => { ask(msg); renderFollow(); };
+      if (status === "Closing") {
+        if (!car) return stop("Unit sudah tidak ada di katalog.");
+        if (sales[car.id]) return stop("Unit ini sudah tercatat terjual.");
+        if (fees[car.id] == null) return stop("Isi dulu Fee untuk Reseller di unit ini.");
+        if (!await ask(`Closing ${f.car}? Komisi ${formatRupiah(fees[car.id])} masuk ke ${f.userName}.`, true)) return renderFollow();
+        car.status = "Terjual";
+        setSale(car.id, { uid: f.uid, car: f.car, fee: fees[car.id], date: new Date().toLocaleDateString("id-ID"), followId: id });
+        saveStorage(); renderCatalog(); renderAdmin();
+      } else if (car && sales[car.id]?.followId === id) {
+        car.status = "Ready";
+        setSale(car.id, null);
+        saveStorage(); renderCatalog(); renderAdmin();
+      }
+      db.doc("followups/" + id).update({ status }).catch(err => ask("Gagal: " + err.message));
+    }
+
+    function openPanel(type) {
+      if (type === "myfollow") {
+        $("panelTitle").textContent = "Follow-Up";
+        $("panelBody").innerHTML = [...followups].sort((a, b) => b.time - a.time).map(f => `<div class="py-3 border-b border-slate-100">
+          <div class="flex justify-between gap-3"><b>${esc(f.buyer)}</b><span class="text-xs font-bold ${f.status === "Closing" ? "text-emerald-600" : "text-amber-600"}">${esc(f.status)}</span></div>
+          <div class="text-xs text-slate-500">${esc(f.phone)} · ${esc(f.address)}</div><div class="text-xs">${esc(f.car)} · ${esc(f.date)}</div></div>`).join("") || "Belum ada data calon pembeli.";
+        return show("panelModal");
+      }
+      $("panelTitle").textContent = type === "profil" ? "Profil saya" : "Komisi";
+      if (type === "profil") {
+        $("panelBody").innerHTML = [["Nama", user.name], ["Email", user.email], ["WhatsApp", user.phone], ["Kota", user.city], ["ID Reseller", user.code]]
+          .map(([k, v]) => `<div class="py-2 border-b border-slate-100"><div class="text-xs text-slate-500">${k}</div><b class="break-all">${esc(v || "-")}</b></div>`).join("");
+      } else {
+        $("panelBody").innerHTML = komisiHtml();
+      }
+      show("panelModal");
+    }
+
+    function toggleMobileMenu() {
+      renderDrawer();
+      $("mobileMenu").classList.toggle("hidden");
+    }
+
+    // Catalog Rendering
+    function setCategory(cat) {
+      currentCategory = cat;
+      document.querySelectorAll(".cat-btn").forEach(btn => {
+        if (btn.dataset.cat === cat) {
+          btn.className = "cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white whitespace-nowrap transition";
+        } else {
+          btn.className = "cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap transition";
+        }
+      });
+      renderCatalog();
+    }
+
+    function renderCatalog() {
+      const q = document.getElementById("searchInput").value.toLowerCase();
+      const grid = document.getElementById("carsGrid");
+      const empty = document.getElementById("emptyCatalog");
+      const countLabel = document.getElementById("unitCountLabel");
+
+      const filtered = cars.filter(car => {
+        const matchCat = currentCategory === "Semua" || car.category === currentCategory;
+        const matchQ = car.name.toLowerCase().includes(q) || car.category.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      const readyCount = cars.filter(c => c.status === "Ready").length;
+      if (countLabel) countLabel.textContent = `Menampilkan ${readyCount} unit tersedia`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = "";
+        empty.classList.remove("hidden");
+        return;
+      }
+
+      empty.classList.add("hidden");
+      grid.innerHTML = filtered.map(car => {
+        const isSold = car.status === "Terjual";
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition duration-300 flex flex-col">
+            <div class="relative h-52 overflow-hidden bg-slate-200">
+              <img src="${car.image}" alt="${car.name}" class="w-full h-full object-cover ${isSold ? 'grayscale opacity-75' : ''}" />
+              <div class="absolute top-3 left-3 flex gap-2">
+                <span class="px-2.5 py-1 rounded-lg bg-slate-900/80 backdrop-blur text-white text-[11px] font-bold">${car.category}</span>
+                <span class="px-2.5 py-1 rounded-lg ${isSold ? 'bg-rose-600' : 'bg-emerald-600'} text-white text-[11px] font-bold">${car.status}</span>
+              </div>
+              <div class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-white/95 text-slate-900 text-xs font-extrabold shadow">
+                ${car.year}
+              </div>
+            </div>
+            <div class="p-5 flex-1 flex flex-col">
+              <h3 class="font-extrabold text-lg text-slate-900 leading-snug mb-1">${car.name}</h3>
+              <div class="text-xl font-extrabold text-amber-600 mb-3">${formatRupiah(car.price)}</div>
+              ${user ? `<div class="mb-3 px-3 py-2 rounded-lg bg-emerald-50 text-emerald-700 text-sm font-bold">Komisi reseller: ${feeText(car.id)}</div>` : ""}
+              <div class="flex items-center gap-4 text-xs text-slate-500 font-medium mb-4 pb-4 border-b border-slate-100">
+                <span><i class="fa-solid fa-gauge-high mr-1 text-slate-400"></i>${car.km}</span>
+                <span><i class="fa-solid fa-gear mr-1 text-slate-400"></i>${car.transmission}</span>
+              </div>
+              <p class="text-xs text-slate-600 line-clamp-2 mb-5 flex-1">${car.condition}</p>
+              <button onclick="openCarModal(${car.id})" class="w-full py-2.5 rounded-xl bg-slate-900 text-white font-bold text-sm hover:bg-amber-500 hover:text-slate-900 transition flex items-center justify-center gap-2">
+                <i class="fa-solid fa-eye"></i> Detail Unit
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // Car Modal
+    function openCarModal(id) {
+      const car = cars.find(c => c.id === id);
+      if (!car) return;
+      currentModalCar = car;
+
+      document.getElementById("modalCarImg").src = car.image;
+      document.getElementById("modalCarBadge").textContent = `${car.category} • ${car.status}`;
+      document.getElementById("modalCarTitle").textContent = car.name;
+      document.getElementById("modalCarSub").textContent = `Ready cek unit di showroom BagasMobilIndo`;
+      document.getElementById("modalCarPrice").textContent = formatRupiah(car.price);
+      document.getElementById("modalCarYear").textContent = car.year;
+      document.getElementById("modalCarKm").textContent = car.km;
+      document.getElementById("modalCarTrans").textContent = car.transmission;
+      followCar = car;
+      const isReseller = user?.role === "reseller";
+      $("btnFollow").classList.toggle("hidden", !isReseller || car.status !== "Ready");
+      $("modalWaLink").classList.toggle("col-span-2", !isReseller || car.status !== "Ready");
+      document.getElementById("modalCarCond").textContent = car.condition;
+
+      const msg = encodeURIComponent(`Halo BagasMobilIndo, saya tertarik dengan unit ${car.name} (${car.year}) harga ${formatRupiah(car.price)}. Apakah masih tersedia?`);
+      document.getElementById("modalWaLink").href = `https://wa.me/${ADMIN_WA}?text=${msg}`;
+
+      document.getElementById("carModal").classList.remove("hidden");
+    }
+
+    function closeCarModal() {
+      document.getElementById("carModal").classList.add("hidden");
+    }
+
+    function copyPromoText() {
+      if (!currentModalCar) return;
+      const c = currentModalCar;
+      const text = `*DIJUAL: ${c.name} (${c.year})*\nHarga: ${formatRupiah(c.price)}\nKM: ${c.km} | Transmisi: ${c.transmission}\nStatus: ${c.status}\n\nKondisi: ${c.condition}\n\nUntuk lebih lanjut & cek unit langsung datang ke Showroom BagasMobilIndo!`;
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.getElementById("btnCopyPromo");
+        const old = btn.innerHTML;
+        btn.innerHTML = '<i class="fa-solid fa-check"></i> Tersalin!';
+        setTimeout(() => btn.innerHTML = old, 2000);
+      });
+    }
+
+    // Login & Daftar
+    function openAuth(mode) {
+      authMode = mode;
+      const reg = mode === "daftar";
+      $("authTitle").textContent = reg ? "Daftar reseller" : "Login";
+      $("authSubmit").textContent = reg ? "Daftar" : "Masuk";
+      $("authSwitch").textContent = reg ? "Sudah punya akun? Login" : "Belum punya akun? Daftar";
+      $("authSwitch").onclick = () => openAuth(reg ? "masuk" : "daftar");
+      $("regFields").classList.toggle("hidden", !reg);
+      ["aName", "aPhone", "aCity"].forEach(i => $(i).required = reg);
+            $("authError").textContent = "";
+      show("authModal");
+    }
+
+    async function submitAuth(e) {
+      e.preventDefault();
+      const email = $("aEmail").value.trim().toLowerCase(), pass = $("aPass").value;
+      const data = { name: $("aName").value.trim(), phone: $("aPhone").value.trim(), city: $("aCity").value.trim(), email, role: "reseller", active: false, code: "BMI-" + Date.now().toString().slice(-6) };
+      $("authError").textContent = "";
+      $("authSubmit").disabled = true;
+      try {
+        if (!FB) throw new Error("Tidak bisa terhubung ke server. Periksa koneksi internet.");
+        if (authMode === "daftar") {
+          registering = true;
+          const cred = await auth.createUserWithEmailAndPassword(email, pass);
+          try { await db.doc("users/" + cred.user.uid).set(data); }
+          catch (err) { await cred.user.delete(); throw err; }
+          await auth.signOut();
+          registering = false;
+          e.target.reset();
+          openAuth("masuk");
+          $("authError").textContent = "Pendaftaran berhasil. Tunggu aktivasi dari admin sebelum login.";
+        } else {
+          await auth.signInWithEmailAndPassword(email, pass);
+        }
+      } catch (err) {
+        registering = false;
+        const pesan = {
+          "auth/invalid-credential": "Email/password salah atau akun belum terdaftar.",
+          "auth/wrong-password": "Password salah.",
+          "auth/user-not-found": "Akun belum terdaftar.",
+          "auth/invalid-email": "Format email tidak benar.",
+          "auth/email-already-in-use": "Email sudah terdaftar, silakan login.",
+          "auth/weak-password": "Password minimal 6 karakter.",
+          "auth/too-many-requests": "Terlalu banyak percobaan, coba lagi nanti.",
+          "auth/network-request-failed": "Periksa koneksi internet Anda."
+        };
+        $("authError").textContent = pesan[err.code] || (FB ? "Gagal, silakan coba lagi." : err.message);
+      }
+      $("authSubmit").disabled = false;
+    }
+
+    function setUser(u) {
+      user = u;
+      applyResellerModeUI(); updateBadge();
+      if (u) { hide("authModal"); document.querySelector("#authModal form").reset(); }
+      isResellerMode = u?.role === "reseller";
+      stopFees?.(); stopUsers?.(); stopSales?.(); stopFu?.(); followups = []; stopWd?.(); withdrawals = [];
+      if (FB) {
+        fees = {}; resellers = []; sales = {};
+        if (u) {
+          const q = u.role === "admin" ? db.collection("sales") : db.collection("sales").where("uid", "==", u.uid);
+          const wq = u.role === "admin" ? db.collection("withdrawals") : db.collection("withdrawals").where("uid", "==", u.uid);
+          stopWd = wq.onSnapshot(r => {
+            withdrawals = r.docs.map(d => ({ ...d.data(), id: d.id }));
+            if (u.role === "admin") { renderWithdrawals(); updateBadge(); }
+            else if (!$("panelModal").classList.contains("hidden") && $("panelTitle").textContent === "Komisi" && !$("wBank")?.value) openPanel("komisi");
+          });
+          const fq = u.role === "admin" ? db.collection("followups") : db.collection("followups").where("uid", "==", u.uid);
+          stopFu = fq.onSnapshot(r => {
+            followups = r.docs.map(d => ({ ...d.data(), id: d.id }));
+            if (u.role === "admin") updateBadge();
+            else if (!$("panelModal").classList.contains("hidden") && $("panelTitle").textContent === "Follow-Up") openPanel("myfollow");
+          });
+          stopSales = q.onSnapshot(r => {
+            sales = Object.fromEntries(r.docs.map(d => [d.id, d.data()]));
+            if (u.role === "admin") renderWithdrawals();
+            renderDrawer();
+            if (!$("panelModal").classList.contains("hidden") && $("panelTitle").textContent === "Komisi" && !$("wBank")?.value) openPanel("komisi");
+            if (u.role === "admin") renderWithdrawals();
+          });
+        }
+        if (u) stopFees = db.doc("private/fees").onSnapshot(d => { fees = d.data() || {}; renderCatalog(); });
+        if (u?.role === "reseller") stopUsers = db.doc("users/" + u.uid).onSnapshot(d => { if (!d.exists || d.data().active !== true) auth.signOut(); });
+        if (u?.role === "admin") stopUsers = db.collection("users").where("role", "==", "reseller").onSnapshot(q => { resellers = q.docs.map(d => ({ ...d.data(), uid: d.id })); renderAdmin(); });
+      }
+      setView(u?.role === "admin" ? "admin" : "home");
+    }
+
+    function logout() {
+      hide("panelModal");
+      FB ? auth.signOut() : setUser(null);
+    }
+
+    // Admin Dashboard
+    function switchAdminTab(tab) {
+      [["cars", "adminTabCars", "tabBtnCars"], ["follow", "adminTabFollow", "tabBtnFollow"], ["resellers", "adminTabResellers", "tabBtnResellers"], ["withdraw", "adminTabWithdraw", "tabBtnWithdraw"]].forEach(([name, box, btn]) => {
+        $(box).classList.toggle("hidden", name !== tab);
+        if (btn) $(btn).className = "px-5 py-3 text-sm font-bold whitespace-nowrap border-b-2 " + (name === tab ? "border-slate-900 text-slate-900" : "border-transparent text-slate-500");
+      });
+    }
+
+    function renderAdmin() {
+      document.getElementById("statTotalCars").textContent = cars.length;
+      document.getElementById("statReadyCars").textContent = cars.filter(c => c.status === "Ready").length;
+      document.getElementById("statSoldCars").textContent = cars.filter(c => c.status === "Terjual").length;
+      document.getElementById("statTotalResellers").textContent = resellers.length;
+
+      // Cars Table
+      const carsBody = document.getElementById("adminCarsTableBody");
+      carsBody.innerHTML = cars.map(c => `
+        <tr class="hover:bg-slate-50">
+          <td class="px-4 py-3 font-bold text-slate-900 flex items-center gap-3">
+            <img src="${c.image}" class="w-12 h-9 rounded-lg object-cover bg-slate-200" />
+            <span>${c.name} (${c.year})</span>
+          </td>
+          <td class="px-4 py-3 text-slate-600">${c.category}</td>
+          <td class="px-4 py-3 font-semibold text-amber-600">${formatRupiah(c.price)}<div class="text-xs text-emerald-600">Fee ${feeText(c.id)}</div></td>
+          <td class="px-4 py-3 text-slate-600">${c.km}</td>
+          <td class="px-4 py-3">
+            <button onclick="toggleCarStatus(${c.id})" class="px-2.5 py-1 rounded-md text-xs font-bold ${c.status === 'Ready' ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">
+              ${c.status}
+            </button>
+          </td>
+          <td class="px-4 py-3 text-right space-x-1 whitespace-nowrap">
+            <button onclick="openCarFormModal(${c.id})" class="p-2 rounded-lg text-slate-600 hover:bg-slate-200" title="Edit"><i class="fa-solid fa-pen"></i></button>
+            <button onclick="deleteCar(${c.id})" class="p-2 rounded-lg text-rose-600 hover:bg-rose-50" title="Hapus"><i class="fa-solid fa-trash"></i></button>
+          </td>
+        </tr>
+      `).join("");
+
+      // Resellers Table
+      const resBody = document.getElementById("adminResellersTableBody");
+      const emptyRes = document.getElementById("emptyResellers");
+      if (resellers.length === 0) {
+        resBody.innerHTML = "";
+        emptyRes.classList.remove("hidden");
+      } else {
+        emptyRes.classList.add("hidden");
+        resBody.innerHTML = resellers.map((r, i) => `
+          <tr class="hover:bg-slate-50">
+            <td class="px-4 py-3 font-mono text-xs font-bold text-slate-700">${esc(r.code || "-")}</td>
+            <td class="px-4 py-3 font-bold text-slate-900">${esc(r.name)}
+              <div class="text-xs ${r.active ? "text-emerald-600" : "text-amber-600"}">${r.active ? "Aktif" : "Menunggu aktivasi"}</div>
+              <button onclick="setActive('${r.uid}', ${!r.active})" class="mt-1 px-3 py-1.5 rounded-lg text-xs text-white ${r.active ? "bg-slate-500" : "bg-emerald-600"}">${r.active ? "Nonaktifkan" : "Aktifkan"}</button>
+            </td>
+            <td class="px-4 py-3">
+              <a href="https://wa.me/${String(r.phone || '').replace(/\D/g, '').replace(/^0/, '62')}" target="_blank" class="text-emerald-600 hover:underline font-medium">
+                <i class="fa-brands fa-whatsapp mr-1"></i>${esc(r.phone)}
+              </a>
+            </td>
+            <td class="px-4 py-3 text-slate-600">${esc(r.city)}</td>
+            <td class="px-4 py-3 text-slate-600 text-xs">${esc(r.email)}</td>
+            <td class="px-4 py-3 text-right">
+              <button onclick="deleteReseller(${i})" class="p-2 rounded-lg text-rose-600 hover:bg-rose-50" title="Hapus"><i class="fa-solid fa-trash"></i></button>
+            </td>
+          </tr>
+        `).join("");
+      }
+    }
+
+    function openCarFormModal(id = null) {
+      document.getElementById("carForm").reset();
+      $("fSeller").innerHTML = '<option value="">Bukan lewat reseller</option>' + sellers().map(r => `<option value="${esc(r.uid || r.email)}">${esc(r.name)} (${esc(r.email)})</option>`).join("");
+      if (id) {
+        const c = cars.find(item => item.id === id);
+        if (!c) return;
+        document.getElementById("carFormTitle").textContent = "Edit Mobil";
+        document.getElementById("editCarId").value = c.id;
+        document.getElementById("fName").value = c.name;
+        document.getElementById("fCategory").value = c.category;
+        document.getElementById("fStatus").value = c.status;
+        document.getElementById("fYear").value = c.year;
+        document.getElementById("fKm").value = c.km;
+        document.getElementById("fTrans").value = c.transmission;
+        document.getElementById("fPrice").value = c.price;
+        document.getElementById("fImage").value = c.image;
+        $("fFee").value = fees[c.id] ?? "";
+        document.getElementById("fCond").value = c.condition;
+      } else {
+        document.getElementById("carFormTitle").textContent = "Tambah Mobil Baru";
+        document.getElementById("editCarId").value = "";
+      }
+      $("fSeller").value = sales[id]?.uid || "";
+      toggleSeller();
+      document.getElementById("carFormModal").classList.remove("hidden");
+    }
+
+    function closeCarFormModal() {
+      document.getElementById("carFormModal").classList.add("hidden");
+    }
+
+    function saveCar(e) {
+      e.preventDefault();
+      const editId = document.getElementById("editCarId").value;
+      const carObj = {
+        id: editId ? Number(editId) : Date.now(),
+        name: document.getElementById("fName").value.trim(),
+        category: document.getElementById("fCategory").value,
+        status: document.getElementById("fStatus").value,
+        year: Number(document.getElementById("fYear").value),
+        km: document.getElementById("fKm").value.trim(),
+        transmission: document.getElementById("fTrans").value,
+        price: Number(document.getElementById("fPrice").value),
+        image: document.getElementById("fImage").value.trim(),
+        condition: document.getElementById("fCond").value.trim()
+      };
+
+      fees[carObj.id] = Number($("fFee").value);
+      const uid = carObj.status === "Terjual" ? $("fSeller").value : "";
+      const old = sales[carObj.id];
+      if (uid) setSale(carObj.id, { uid, car: `${carObj.name} (${carObj.year})`, fee: fees[carObj.id], date: old?.uid === uid ? old.date : new Date().toLocaleDateString("id-ID") });
+      else if (old) setSale(carObj.id, null);
+
+      if (editId) {
+        const idx = cars.findIndex(c => c.id === Number(editId));
+        if (idx > -1) cars[idx] = carObj;
+      } else {
+        cars.unshift(carObj);
+      }
+
+      saveStorage();
+      closeCarFormModal();
+      renderAdmin();
+      renderCatalog();
+    }
+
+    function toggleCarStatus(id) {
+      const c = cars.find(item => item.id === id);
+      if (!c) return;
+      if (c.status === "Ready") { openCarFormModal(id); $("fStatus").value = "Terjual"; toggleSeller(); return; }
+      c.status = "Ready";
+      if (sales[id]) setSale(id, null);
+      saveStorage();
+      renderAdmin();
+      renderCatalog();
+    }
+
+    async function deleteCar(id) {
+      if (!await ask("Hapus unit mobil ini dari katalog?", true)) return;
+      cars = cars.filter(c => c.id !== id);
+      delete fees[id];
+      saveStorage();
+      renderAdmin();
+      renderCatalog();
+    }
+
+    function setActive(uid, active) {
+      db.doc("users/" + uid).update({ active }).catch(err => ask("Gagal: " + err.message));
+    }
+
+    async function deleteReseller(index) {
+      const uid = resellers[index].uid;
+      if (!await ask("Hapus data reseller ini?", true)) return;
+      if (FB) { db.doc("users/" + uid).delete(); return; }
+      resellers.splice(index, 1);
+      saveStorage();
+      renderAdmin();
+    }
+
+    // Init
+    applyResellerModeUI();
+    renderCatalog();
+    if (FB) {
+      db.doc("app/catalog").onSnapshot(d => { if (d.exists) { cars = d.data().cars; renderCatalog(); if (user?.role === "admin") renderAdmin(); } });
+      auth.onAuthStateChanged(async a => {
+        if (registering) return;
+        if (!a) return setUser(null);
+        const d = await db.doc("users/" + a.uid).get();
+        const p = d.data();
+        if (!p || (p.role !== "admin" && p.active !== true)) {
+          await auth.signOut();
+          openAuth("masuk");
+          $("authError").textContent = p ? "Akun Anda belum diaktifkan oleh admin." : "Akun belum terdaftar.";
+          return;
+        }
+        setUser({ ...d.data(), uid: a.uid });
+      });
+    }
+  </script>
+</body>
+</html>
